@@ -6,3 +6,5 @@
 **Математическая запись:**
 
 $$\lim_{x \to a} f(x) = A \iff \forall \varepsilon > 0 \; \exists \delta > 0 : \forall x \; (0 < |x - a| < \delta \implies |f(x) - A| < \varepsilon)$$
+
+lol
