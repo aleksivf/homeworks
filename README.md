@@ -1,3 +1,3 @@
 #Homeworks
-##    for
+#    for
 #Mark Anatolievich
