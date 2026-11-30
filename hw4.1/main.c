@@ -1,12 +1,6 @@
 #include <stdio.h>
-
-double abs_m(double n)
-{
-    if (n >= 0)
-        return n;
-    else
-        return -n;
-}
+#include "func.h"
+#include "inc.h"
 
 int main()
 {
@@ -16,10 +10,11 @@ int main()
     double sum_by_loop = 1;
 
     double number;
-    if (scanf("%lf", &number) != 1 || abs_m(number) <= 1)
+    if (scanf(NUMBER_INPUT_FORMAT, &number) != CORRECT_DATA_COUNT || abs_m(number) <= MIN_ABS_NUMBER_VALUE)
     {
-        fputs("Введите число больше 1 по модулю\n", stdout);
-        fputs("Введено число меньше 1 по модулю\n", stderr);
+        fputs(NUMBER_INPUT_ERROR, stdout);
+        fputs(NUMBER_INPUT_ERROR_TO_SDTERR, stderr);
+
         return 1;
     }
 
@@ -29,13 +24,14 @@ int main()
     // Calculation by loop
     for (double term = 1, denom = number;
          sum_by_loop != sum_by_loop + term;
-          term = 1 / (denom), sum_by_loop += term, denom *= number);
+         term = 1 / (denom), sum_by_loop += term, denom *= number)
+        ;
 
-    printf("%.17lf   --   результат суммы формулой\n", sum_by_formula);
-    printf("%.17lf   --   результат суммы циклом\n", sum_by_loop);
+    printf(SUM_BY_FORMULA_OUTPUT_FORMAT, sum_by_formula);
+    printf(SUM_BY_LOOP_OUPUT_FORMAT, sum_by_loop);
 
     double difference = abs_m(sum_by_loop - sum_by_formula);
-    printf("\n%.17lf   --   разность двух сумм\n", difference);
+    printf(SUMS_DIFFERENCE_OUTPUT_FORMAT, difference);
 
     return 0;
 }
