@@ -46,10 +46,10 @@ int main()
 	b_channels_sum_inf = (sum_channels(get_channel_value(color1, 'b'), get_channel_value(color2, 'b')) / 255.0) * 100;
 	a_channels_sum_inf = (sum_channels(get_channel_value(color1, 'a'), get_channel_value(color2, 'a')) / 255.0) * 100;
 
-	printf("%.3lf - RR\n", r_channels_sum_inf);
-	printf("%.3lf - GG\n", g_channels_sum_inf);
-	printf("%.3lf - BB\n", b_channels_sum_inf);
-	printf("%.3lf - AA\n", a_channels_sum_inf);
+	printf("%.3lf%% - RR\n", r_channels_sum_inf);
+	printf("%.3lf%% - GG\n", g_channels_sum_inf);
+	printf("%.3lf%% - BB\n", b_channels_sum_inf);
+	printf("%.3lf%% - AA\n", a_channels_sum_inf);
 
 	return 0;
 }
